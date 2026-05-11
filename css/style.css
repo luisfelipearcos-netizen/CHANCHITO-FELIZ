@@ -1,0 +1,100 @@
+
+/* Fondo principal */
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    
+    /* IMAGEN DE FONDO (Corregido) */
+    background-image: url("gif/equestria.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    font-family: 'Arial Rounded MT Bold', sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Capa mágica rosada */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(255, 182, 255, 0.3),
+        rgba(173, 216, 255, 0.2)
+    );
+    z-index: 1; /* Un poco más bajo para que las nubes y estrellas luzcan */
+}
+
+/* --- EFECTO: NUBES TRANSPARENTES --- */
+.nube {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.4); /* Transparencia */
+    filter: blur(10px); /* Suavizado para que parezcan vaporosas */
+    border-radius: 100px;
+    z-index: 2;
+    animation: nubes linear infinite;
+}
+
+/* --- EFECTO: ESTRELLAS / BRILLITOS --- */
+.estrella {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow: 0 0 10px white, 0 0 20px #fff;
+    animation: parpadear 2s infinite alternate;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+    position: relative;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.88);
+    padding: 35px;
+    border-radius: 40px;
+    box-shadow: 0 15px 0 #ff77c8, 0 0 35px rgba(255, 255, 255, 0.9);
+    text-align: center;
+    width: 420px;
+    border: 5px solid white;
+    animation: flotar 3s ease-in-out infinite;
+}
+
+/* --- ANIMACIÓN: ILUMINACIÓN DORADA AL SELECCIONAR --- */
+/* Esta clase se debe aplicar a la imagen cuando se hace clic (vía JS) */
+.avatar-item img.selected {
+    border-color: #ffd700; /* Dorado */
+    transform: scale(1.18);
+    background-color: #fffde7;
+    /* Brillo dorado intenso animado */
+    box-shadow: 0 0 20px #ffd700, 0 0 40px #ffea00;
+    animation: pulsoDorado 1.5s infinite;
+}
+
+@keyframes pulsoDorado {
+    0% { box-shadow: 0 0 15px #ffd700; }
+    50% { box-shadow: 0 0 35px #fff200, 0 0 50px #ffd700; }
+    100% { box-shadow: 0 0 15px #ffd700; }
+}
+
+/* Resto de animaciones */
+@keyframes nubes {
+    from { left: -300px; }
+    to { left: 100vw; }
+}
+
+@keyframes parpadear {
+    from { opacity: 0.2; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}

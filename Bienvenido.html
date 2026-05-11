@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenida</title>
+
+    <link rel="stylesheet" href="css/bienvenido.css">
+
+</head>
+
+<body>
+  <!-- Nubes -->
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+
+<!-- Estrellas -->
+<div class="estrella" style="top:10%; left:20%;"></div>
+<div class="estrella" style="top:18%; left:70%;"></div>
+<div class="estrella" style="top:40%; left:80%;"></div>
+<div class="estrella" style="top:25%; left:50%;"></div>
+<div class="estrella" style="top:70%; left:15%;"></div>
+
+<!-- Música -->
+<audio autoplay loop>
+    <source src="musica-mlp.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Contenedor -->
+<div class="contenedor">
+
+    <h1 class="titulo">✨ Bienvenido ✨</h1>
+
+    <!-- Avatar -->
+    <img id="avatar" class="avatar"
+    src="https://i.imgur.com/4Z7Dz6F.png">
+
+    <!-- Nombre -->
+    <div class="nombre" id="nombreUsuario">
+        Usuario
+    </div>
+
+    <!-- Mensaje -->
+    <div class="mensaje" id="mensaje">
+        Bienvenido Usuario,
+        ¿estás listo para aprender?
+    </div>
+
+    <button class="btn">
+        🌈 Comenzar Aventura
+    </button>
+
+    <div class="contenedor">
+
+        <!-- Avatar -->
+        <img id="avatar" class="avatar" src="https://i.imgur.com/4Z7Dz6F.png" alt="Avatar">
+
+        <!-- Nombre -->
+        <h1 id="nombreUsuario">Usuario</h1>
+
+        <!-- Mensaje -->
+        <p id="mensajeBienvenida">
+            Bienvenido Usuario, ¿estás listo para aprender?
+        </p>
+
+        <button class="boton">Comenzar</button>
+    </div>
+
+    <script src="js/bienvenido.js"></script>
+</body>
+</html>
